@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Online Shop - My Cart</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cart-page {
+            padding: 30px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .cart-header {
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .cart-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cart-header h1 span {
+            color: var(--text-gray);
+            font-size: 16px;
+            font-weight: 400;
+        }
+        
+        .cart-content {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 20px;
+        }
+        
+        .cart-items {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 20px;
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s;
+        }
+        
+        .cart-item:hover {
+            background: var(--light-gray);
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-image {
+            font-size: 80px;
+            min-width: 120px;
+            text-align: center;
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-brand {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+        
+        .cart-item-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .cart-item-price .current-price {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        
+        .cart-item-price .original-price {
+            font-size: 15px;
+        }
+        
+        .cart-item-price .discount {
+            font-size: 14px;
+        }
+        
+        .cart-item-delivery {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 15px;
+        }
+        
+        .cart-item-delivery span {
+            color: var(--green);
+            font-weight: 600;
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .quantity-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--light-gray);
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+        
+        .quantity-btn:hover {
+            background: var(--border);
+        }
+        
+        .quantity-input {
+            width: 50px;
+            height: 36px;
+            text-align: center;
+            border: none;
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .cart-item-btn {
+            padding: 8px 16px;
+            border: none;
+            background: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        
+        .cart-item-btn:hover {
+            color: var(--primary-blue);
+        }
+        
+        .cart-item-btn.delete:hover {
+            color: var(--red);
+        }
+        
+        .cart-item-seller {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-top: 10px;
+        }
+        
+        /* Cart Summary */
+        .cart-summary {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .summary-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--border);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .summary-body {
+            padding: 20px 25px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+        
+        .summary-row.total {
+            font-size: 18px;
+            font-weight: 700;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border);
+            color: var(--text-dark);
+        }
+        
+        .summary-row.savings {
+            color: var(--green);
+            font-weight: 600;
+        }
+        
+        .summary-row.delivery {
+            color: var(--green);
+        }
+        
+        .coupon-section {
+            padding: 15px 25px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .coupon-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .coupon-input input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .coupon-input button {
+            padding: 10px 20px;
+            background: var(--primary-blue);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .summary-footer {
+            padding: 20px 25px;
+        }
+        
+        .btn-checkout {
+            width: 100%;
+            padding: 16px;
+            background: #fb641b;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-checkout:hover {
+            background: #e5531a;
+        }
+        
+        .secure-text {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-top: 12px;
+        }
+        
+        .secure-text i {
+            color: var(--green);
+            margin-right: 4px;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .empty-cart i {
+            font-size: 80px;
+            color: var(--border);
+            margin-bottom: 20px;
+        }
+        
+        .empty-cart h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        
+        .empty-cart p {
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+        
+        .btn-continue {
+            padding: 14px 40px;
+            background: var(--primary-blue);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        
+        .btn-continue:hover {
+            background: var(--secondary-blue);
+        }
+        
+        @media (max-width: 900px) {
+            .cart-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cart-item-image {
+                min-width: auto;
+            }
+            
+            .cart-item-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Offer Bar -->
+    <div class="offer-bar">
+        <p>SuperCoin | Flipkart Plus | Sell | Gift Cards | Customer Care</p>
+    </div>
+
+    <!-- Main Header -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-text">My Online</span>
+                <span class="logo-shop">Shop</span>
+            </a>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for Products, Brands and More" onkeyup="searchProducts()">
+                <button class="search-btn" onclick="searchProducts()"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="header-actions">
+                <div class="dropdown">
+                    <button class="btn-login" onclick="toggleDropdown('loginDropdown')">
+                        <i class="fas fa-user"></i> Login
+                    </button>
+                    <div class="dropdown-menu" id="loginDropdown">
+                        <a href="auth.html">Login</a>
+                        <a href="auth.html">Sign Up</a>
+                        <a href="#">My Profile</a>
+                        <a href="#">Orders</a>
+                        <a href="#">Wishlist</a>
+                    </div>
+                </div>
+                
+                <a href="cart.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="index.html" class="nav-item">Home</a>
+            <a href="index.html" class="nav-item">Electronics</a>
+            <a href="index.html" class="nav-item">Fashion</a>
+            <a href="index.html" class="nav-item">Mobiles</a>
+            <a href="index.html" class="nav-item">Grocery</a>
+            <a href="index.html" class="nav-item">Home & Furniture</a>
+            <a href="index.html" class="nav-item">Appliances</a>
+            <a href="index.html" class="nav-item">Beauty</a>
+            <a href="index.html" class="nav-item">Sports</a>
+        </div>
+    </nav>
+
+    <!-- Cart Page -->
+    <main class="cart-page container">
+        <div class="cart-header">
+            <h1><i class="fas fa-shopping-cart"></i> My Cart <span id="cartItemCount">(0 items)</span></h1>
+        </div>
+        
+        <div id="cartContent">
+            <!-- Filled by JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-bottom-col copyright">
+                    <span>© 2026 My Online Shop. All rights reserved.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/app.js"></script>
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCartPage();
+            updateCartCount();
+        });
+        
+        function renderCartPage() {
+            const content = document.getElementById('cartContent');
+            
+            if (cart.length === 0) {
+                content.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>Your cart is empty!</h2>
+                        <p>Add items to it now.</p>
+                        <button class="btn-continue" onclick="window.location.href='index.html'">Shop Now</button>
+                    </div>
+                `;
+                document.getElementById('cartItemCount').textContent = '(0 items)';
+                return;
+            }
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartItemCount').textContent = `(${totalItems} items)`;
+            
+            const totalMRP = cart.reduce((sum, item) => sum + (item.originalPrice * item.quantity), 0);
+            const totalDiscount = cart.reduce((sum, item) => sum + ((item.originalPrice - item.price) * item.quantity), 0);
+            const deliveryCharge = totalMRP > 499 ? 0 : 40;
+            const totalAmount = totalMRP - totalDiscount + deliveryCharge;
+            
+            content.innerHTML = `
+                <div class="cart-content">
+                    <div class="cart-items">
+                        ${cart.map(item => `
+                            <div class="cart-item">
+                                <div class="cart-item-image">${item.image}</div>
+                                <div class="cart-item-details">
+                                    <h3 class="cart-item-name">${item.name}</h3>
+                                    <p class="cart-item-brand">${item.brand}</p>
+                                    <div class="cart-item-price">
+                                        <span class="current-price">₹${formatNumber(item.price)}</span>
+                                        <span class="original-price">₹${formatNumber(item.originalPrice)}</span>
+                                        <span class="discount">${item.discount}% off</span>
+                                    </div>
+                                    <p class="cart-item-delivery">${item.delivery}</p>
+                                    <div class="cart-item-actions">
+                                        <div class="quantity-control">
+                                            <button class="quantity-btn" onclick="changeQuantity(${item.id}, -1)">-</button>
+                                            <input type="number" class="quantity-input" value="${item.quantity}" min="1" readonly>
+                                            <button class="quantity-btn" onclick="changeQuantity(${item.id}, 1)">+</button>
+                                        </div>
+                                        <button class="cart-item-btn" onclick="removeItem(${item.id})">REMOVE</button>
+                                        <button class="cart-item-btn" onclick="saveForLater(${item.id})">SAVE FOR LATER</button>
+                                    </div>
+                                    <p class="cart-item-seller">Seller: ${item.seller}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <div class="summary-header">PRICE DETAILS</div>
+                        <div class="summary-body">
+                            <div class="summary-row">
+                                <span>Price (${totalItems} items)</span>
+                                <span>₹${formatNumber(totalMRP)}</span>
+                            </div>
+                            <div class="summary-row savings">
+                                <span>Discount</span>
+                                <span>- ₹${formatNumber(totalDiscount)}</span>
+                            </div>
+                            <div class="summary-row delivery">
+                                <span>Delivery Charges</span>
+                                <span>${deliveryCharge === 0 ? 'FREE' : '₹' + deliveryCharge}</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total Amount</span>
+                                <span>₹${formatNumber(totalAmount)}</span>
+                            </div>
+                        </div>
+                        <div class="coupon-section">
+                            <div class="coupon-input">
+                                <input type="text" id="couponCode" placeholder="Enter coupon code">
+                                <button onclick="applyCoupon()">APPLY</button>
+                            </div>
+                        </div>
+                        <div class="summary-footer">
+                            <p style="color: var(--green); font-weight: 700; margin-bottom: 15px;">
+                                You will save ₹${formatNumber(totalDiscount)} on this order
+                            </p>
+                            <button class="btn-checkout" onclick="window.location.href='checkout.html'">PLACE ORDER</button>
+                            <p class="secure-text"><i class="fas fa-lock"></i> Safe and Secure Payments. Easy returns. 100% Authentic products.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function changeQuantity(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== productId);
+                }
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderCartPage();
+                updateCartCount();
+            }
+        }
+        
+        function removeItem(productId) {
+            const item = cart.find(i => i.id === productId);
+            cart = cart.filter(i => i.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCartPage();
+            updateCartCount();
+            showToast(`${item.name.substring(0, 30)} removed from cart`, 'error');
+        }
+        
+        function saveForLater(productId) {
+            showToast('Item saved for later!', 'success');
+            removeItem(productId);
+        }
+        
+        function applyCoupon() {
+            const code = document.getElementById('couponCode').value.trim().toUpperCase();
+            if (code === 'SAVE10') {
+                showToast('Coupon applied! 10% extra discount', 'success');
+            } else if (code === 'FLAT500') {
+                showToast('Coupon applied! ₹500 off', 'success');
+            } else {
+                showToast('Invalid coupon code', 'error');
+            }
+        }
+        
+        function formatNumber(num) {
+            return num.toLocaleString('en-IN');
+        }
+        
+        function searchProducts() {
+            window.location.href = 'index.html';
+        }
+        
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+</html>

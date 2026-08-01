@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Online Shop - Best Deals, Best Prices</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Offer Bar -->
+    <div class="offer-bar">
+        <p> SuperCoin | Flipkart Plus | Sell | Gift Cards | Customer Care</p>
+    </div>
+
+    <!-- Main Header -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-text">My Online</span>
+                <span class="logo-shop">Shop</span>
+                <span class="logo-explore">Explore <span class="plus-icon">Plus</span> <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' width='10' height='14'%3E%3Cpath d='M7 0L14 14H0z' fill='%23FFE500'/%3E%3C/svg%3E" alt="plus"></span>
+            </a>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for Products, Brands and More" onkeyup="searchProducts()" onkeypress="if(event.key==='Enter') searchProducts()">
+                <button class="search-btn" onclick="searchProducts()"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="header-actions">
+                <div class="dropdown">
+                    <button class="btn-login" onclick="toggleDropdown('loginDropdown')">
+                        <i class="fas fa-user"></i> Login
+                    </button>
+                    <div class="dropdown-menu" id="loginDropdown">
+                        <a href="auth.html">Login</a>
+                        <a href="auth.html">Sign Up</a>
+                        <a href="#">My Profile</a>
+                        <a href="#">Orders</a>
+                        <a href="#">Wishlist</a>
+                        <a href="#">Rewards</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <button class="btn-seller" onclick="toggleDropdown('sellerDropdown')">
+                        Seller
+                    </button>
+                    <div class="dropdown-menu" id="sellerDropdown">
+                        <a href="#">Sell on My Online Shop</a>
+                        <a href="#">Seller Hub</a>
+                        <a href="#">Seller Policies</a>
+                    </div>
+                </div>
+                
+                <a href="cart.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="container nav-content">
+            <a href="#" class="nav-item" onclick="filterByCategory('all')">
+                <i class="fas fa-bars"></i> All Categories
+            </a>
+            <a href="#" class="nav-item" onclick="filterByCategory('electronics')">Electronics</a>
+            <a href="#" class="nav-item" onclick="filterByCategory('fashion')">Fashion</a>
+            <a href="#" class="nav-item" onclick="filterByCategory('mobiles')">Mobiles</a>
+            <a href="#" class="nav-item" onclick="filterByCategory('grocery')">Grocery</a>
+            <a href="#" class="nav-item" onclick="filterByCategory('home')">Home & Furniture</a>
+            <a href="#" class="nav-item" onclick="filterByCategory('appliances')">Appliances</a>
+            <a href="#" class="nav-item" onclick="filterByCategory('toys')">Toys & Baby</a>
+            <a href="#" class="nav-item" onclick="filterByCategory('books')">Books & More</a>
+            <a href="#" class="nav-item" onclick="filterByCategory('beauty')">Beauty</a>
+            <a href="#" class="nav-item" onclick="filterByCategory('sports')">Sports</a>
+            <a href="#" class="nav-item offer-link">
+                <span class="offer-badge">%</span> Top Offers
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <section class="hero-section">
+        <div class="hero-slider" id="heroSlider">
+            <div class="hero-slide active" style="background: linear-gradient(135deg, #2874f0 0%, #1a5bc4 100%);">
+                <div class="hero-content">
+                    <h1>Big Billion Days</h1>
+                    <p>Deals You Can't Resist!</p>
+                    <button class="hero-btn" onclick="filterByCategory('all')">Shop Now</button>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-product">📱</div>
+                </div>
+            </div>
+            <div class="hero-slide" style="background: linear-gradient(135deg, #ff6b35 0%, #e55a2b 100%);">
+                <div class="hero-content">
+                    <h1>Electronics Sale</h1>
+                    <p>Up to 80% Off!</p>
+                    <button class="hero-btn" onclick="filterByCategory('electronics')">Explore</button>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-product">💻</div>
+                </div>
+            </div>
+            <div class="hero-slide" style="background: linear-gradient(135deg, #388e3c 0%, #2e7d32 100%);">
+                <div class="hero-content">
+                    <h1>Fashion Bonanza</h1>
+                    <p>Min 50-80% Off</p>
+                    <button class="hero-btn" onclick="filterByCategory('fashion')">Buy Now</button>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-product">👗</div>
+                </div>
+            </div>
+        </div>
+        <button class="slider-btn prev-btn" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-btn next-btn" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+        <div class="slider-dots" id="sliderDots"></div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Top Categories To Buy From</h2>
+            <div class="categories-grid" id="categoriesGrid">
+                <div class="category-card" onclick="filterByCategory('mobiles')">
+                    <div class="category-icon">📱</div>
+                    <p>Mobiles</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('electronics')">
+                    <div class="category-icon">💻</div>
+                    <p>Electronics</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('fashion')">
+                    <div class="category-icon">👕</div>
+                    <p>Fashion</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('home')">
+                    <div class="category-icon">🏠</div>
+                    <p>Home</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('appliances')">
+                    <div class="category-icon">📺</div>
+                    <p>Appliances</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('grocery')">
+                    <div class="category-icon">🛒</div>
+                    <p>Grocery</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('beauty')">
+                    <div class="category-icon">💄</div>
+                    <p>Beauty</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('toys')">
+                    <div class="category-icon">🧸</div>
+                    <p>Toys</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('books')">
+                    <div class="category-icon">📚</div>
+                    <p>Books</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('sports')">
+                    <div class="category-icon">⚽</div>
+                    <p>Sports</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section class="deals-section">
+        <div class="container">
+            <div class="deals-header">
+                <h2 class="section-title">Best Deals</h2>
+                <div class="deal-timer" id="dealTimer">
+                    <span>Ends in</span>
+                    <span class="timer" id="timer">05:23:45</span>
+                </div>
+            </div>
+            <div class="deals-grid" id="dealsGrid">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-header">
+                <h2 class="section-title" id="productsTitle">All Products</h2>
+                <div class="filter-sort">
+                    <select id="sortSelect" onchange="sortProducts()">
+                        <option value="default">Sort By</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Customer Rating</option>
+                        <option value="discount">Discount</option>
+                        <option value="newest">Newest First</option>
+                    </select>
+                    <select id="filterPrice" onchange="filterByPrice()">
+                        <option value="all">Price Range</option>
+                        <option value="0-500">Under ₹500</option>
+                        <option value="500-1000">₹500 - ₹1,000</option>
+                        <option value="1000-5000">₹1,000 - ₹5,000</option>
+                        <option value="5000-10000">₹5,000 - ₹10,000</option>
+                        <option value="10000-50000">₹10,000 - ₹50,000</option>
+                        <option value="50000-999999">Above ₹50,000</option>
+                    </select>
+                    <select id="filterRating" onchange="filterByRating()">
+                        <option value="all">Customer Rating</option>
+                        <option value="4">4★ & above</option>
+                        <option value="3">3★ & above</option>
+                        <option value="2">2★ & above</option>
+                    </select>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-section">
+        <div class="container">
+            <h2 class="section-title">Top Brands</h2>
+            <div class="brands-grid">
+                <div class="brand-card" onclick="searchByBrand('Samsung')">
+                    <div class="brand-logo">📱 Samsung</div>
+                </div>
+                <div class="brand-card" onclick="searchByBrand('Apple')">
+                    <div class="brand-logo">🍎 Apple</div>
+                </div>
+                <div class="brand-card" onclick="searchByBrand('Nike')">
+                    <div class="brand-logo">👟 Nike</div>
+                </div>
+                <div class="brand-card" onclick="searchByBrand('Adidas')">
+                    <div class="brand-logo">🏃 Adidas</div>
+                </div>
+                <div class="brand-card" onclick="searchByBrand('Sony')">
+                    <div class="brand-logo">🎮 Sony</div>
+                </div>
+                <div class="brand-card" onclick="searchByBrand('Boat')">
+                    <div class="brand-logo">🎧 Boat</div>
+                </div>
+                <div class="brand-card" onclick="searchByBrand('OnePlus')">
+                    <div class="brand-logo">📱 OnePlus</div>
+                </div>
+                <div class="brand-card" onclick="searchByBrand('Xiaomi')">
+                    <div class="brand-logo">📱 Xiaomi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Free Delivery</h3>
+                    <p>For orders above ₹499</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-undo"></i>
+                    <h3>Easy Returns</h3>
+                    <p>10 days replacement</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Payment</h3>
+                    <p>100% secure checkout</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Chat with us anytime</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>Gift Cards</h3>
+                    <p>Perfect gifting option</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-tag"></i>
+                    <h3>Best Prices</h3>
+                    <p>Guaranteed lowest prices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ABOUT</h4>
+                    <a href="#">Contact Us</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">My Online Shop Stories</a>
+                    <a href="#">Corporate Information</a>
+                </div>
+                <div class="footer-col">
+                    <h4>HELP</h4>
+                    <a href="#">Payments</a>
+                    <a href="#">Shipping</a>
+                    <a href="#">Cancellation & Returns</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Report Infringement</a>
+                </div>
+                <div class="footer-col">
+                    <h4>POLICY</h4>
+                    <a href="#">Return Policy</a>
+                    <a href="#">Terms Of Use</a>
+                    <a href="#">Security</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Sitemap</a>
+                </div>
+                <div class="footer-col">
+                    <h4>SOCIAL</h4>
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">YouTube</a>
+                    <a href="#">Instagram</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Mail Us:</h4>
+                    <p>My Online Shop Internet Private Limited,<br>Buildings Alyssa, Begonia &<br>Clove Embassy Tech Village,<br>Outer Ring Road, Devarabeesanahalli Village,<br>Bengaluru, 560103, Karnataka, India</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Registered Office Address:</h4>
+                    <p>My Online Shop Internet Private Limited,<br>Buildings Alyssa, Begonia &<br>Clove Embassy Tech Village,<br>Outer Ring Road, Devarabeesanahalli Village,<br>Bengaluru, 560103, Karnataka, India<br>CIN : U51109KA2012PTC066107<br>Telephone: 044-45614700 / 044-67415800</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-col">
+                    <i class="fas fa-store"></i>
+                    <span>Become a Seller</span>
+                </div>
+                <div class="footer-bottom-col">
+                    <i class="fas fa-ad"></i>
+                    <span>Advertise</span>
+                </div>
+                <div class="footer-bottom-col">
+                    <i class="fas fa-gift"></i>
+                    <span>Gift Cards</span>
+                </div>
+                <div class="footer-bottom-col">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help Center</span>
+                </div>
+                <div class="footer-bottom-col copyright">
+                    <span>© 2026 My Online Shop. All rights reserved.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="quickViewModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-content" id="modalContent">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
